@@ -1,0 +1,29 @@
+services:
+  mongo:
+    image: mongo:6.0
+    container_name: mymongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: mybackend
+    restart: always
+    ports:
+      - "4000:4000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/vaccinedb
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    container_name: myfrontend
+    restart: always
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
